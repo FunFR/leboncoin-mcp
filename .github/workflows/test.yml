@@ -77,6 +77,6 @@ jobs:
       # Only what this repository can fix blocks: Debian packages wait for a new
       # base image, which the Scan workflow reports outside pull requests.
       - name: Scan the Python packages for vulnerabilities
-        uses: docker://aquasec/trivy:0.76.2@sha256:8f6bb947dbc528902e11f2f5be52f7b519f6a39d5d148f41166f2040499768fb
+        uses: docker://aquasec/trivy:0.77.0@sha256:6c905f47039ccead7e05e9c452b9a880e02d5a410d7eb6b70fa71fd9f7f54a36
         with:
           args: image --input image.tar --pkg-types library --exit-code 1 --severity HIGH,CRITICAL --ignore-unfixed
