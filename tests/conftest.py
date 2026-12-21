@@ -49,7 +49,7 @@ class FakeLeboncoin:
 
     @property
     def last_search(self) -> dict[str, Any]:
-        return next(kw for method, kw in reversed(self.calls) if method == "search")
+        return next(kw for method, kw in self.calls[::-1] if method == "search")
 
 
 @dataclass
