@@ -57,7 +57,9 @@
             "enabled": false
         },
         {
+            "description": "The image reaches its server within a day of a release, so the wait is here.",
             "matchDatasources": [
+                "docker",
                 "pypi"
             ],
             "minimumReleaseAge": "3 days"
