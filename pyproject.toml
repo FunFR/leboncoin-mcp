@@ -32,6 +32,10 @@ dev = [
     "ruff>=0.17.5",
 ]
 
+# Renovate waits three days for direct dependencies: this covers the others.
+[tool.uv]
+exclude-newer = "3 days"
+
 [tool.ruff]
 line-length = 88
 target-version = "py314"
