@@ -30,6 +30,13 @@
             "semanticCommitType": "chore"
         },
         {
+            "description": "Runtime dependencies ship in the image, so their updates are released. An lbc update is often what gets past a block.",
+            "matchDepTypes": [
+                "project.dependencies"
+            ],
+            "semanticCommitType": "fix"
+        },
+        {
             "description": "The base image ships in every release, so its updates are released.",
             "matchManagers": [
                 "dockerfile"
