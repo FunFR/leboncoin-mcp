@@ -53,7 +53,7 @@ Exposing the server beyond your machine is up to you: put access control in fron
 
 ## Blocks
 
-Leboncoin protects its API against bots. When it refuses a request, tools answer `Blocked:` rather than pretend the ad or seller is missing. Blocks depend on the network the server runs from: a residential connection fares better than a datacenter. Fixes usually come with a new `lbc` release, which this project picks up and releases automatically.
+Leboncoin protects its API against bots. When it refuses a request, tools answer `Blocked:` rather than pretend the ad or seller is missing. The refused request is not retried, and for the next 10 minutes tools give that same answer without contacting Leboncoin: insisting only adds to the traffic it objects to. Blocks depend on the network the server runs from: a residential connection fares better than a datacenter. Fixes usually come with a new `lbc` release, which this project picks up and releases automatically.
 
 ## Develop
 

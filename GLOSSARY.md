@@ -91,3 +91,7 @@ _Avoid_: Count, hits
 **Blocked**:
 Leboncoin refused to answer this server, regardless of what was asked. Says nothing about the Ad or Seller requested.
 _Avoid_: Unavailable, banned, rate-limited
+
+**Cool-down**:
+The time following a refusal during which this server answers Blocked without contacting Leboncoin.
+_Avoid_: Backoff, retry delay, ban

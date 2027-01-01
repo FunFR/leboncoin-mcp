@@ -4,8 +4,8 @@ from dataclasses import dataclass
 from typing import Literal, get_args
 
 import httpx
-import lbc
 
+from leboncoin_mcp.access import CoolingLeboncoin, connect
 from leboncoin_mcp.geocoding import GeoApiGeocoder
 from leboncoin_mcp.server import build_server
 
@@ -35,7 +35,9 @@ class Settings:
 
 def main() -> None:  # pragma: no cover - wiring exercised by the stack test
     settings = Settings.from_env(os.environ)
-    server = build_server(lbc.Client(), GeoApiGeocoder(httpx.AsyncClient(timeout=10)))
+    server = build_server(
+        CoolingLeboncoin(connect), GeoApiGeocoder(httpx.AsyncClient(timeout=10))
+    )
     if settings.transport == "stdio":
         server.run()
     else:

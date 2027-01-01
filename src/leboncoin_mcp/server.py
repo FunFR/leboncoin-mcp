@@ -14,6 +14,7 @@ from leboncoin_mcp.geocoding import CityPoint
 
 # lbc only takes closed price ranges.
 NO_PRICE_LIMIT = 1_000_000_000
+COOL_DOWN_MINUTES = 10
 
 type SortName = Literal["relevance", "newest", "cheapest", "most_expensive"]
 type SellerTypeName = Literal["all", "private", "pro"]
@@ -131,11 +132,13 @@ async def _call_leboncoin[T](request: Callable[[], T], missing: str) -> T:
     except DatadomeError as error:
         raise ToolError(
             "Blocked: Leboncoin refused to answer this server, whatever was asked. "
-            "Retrying later may work; the ad or seller may well exist."
+            f"After a refusal it is left alone for {COOL_DOWN_MINUTES} minutes: "
+            "retrying sooner gets this same answer. The ad or seller may well exist."
         ) from error
     except NotFoundError as error:
         raise ToolError(missing) from error
-    except LBCError as error:
+    # lbc lets transport errors through, as OSError, when it opens a session.
+    except (LBCError, OSError) as error:
         raise ToolError(f"Leboncoin did not answer: {error}") from error
 
 
