@@ -88,6 +88,18 @@ def call(leboncoin: FakeLeboncoin, geocoder: FakeGeocoder) -> Call:
     return call_tool
 
 
+def set_purchase(ad: dict[str, Any], value: str) -> None:
+    ad["attributes"].append(
+        {
+            "key": "transaction_status",
+            "value": value,
+            "values": [value],
+            "value_label": value,
+            "generic": False,
+        }
+    )
+
+
 def error_text(result: CallToolResult) -> str:
     assert result.is_error
     content = result.content[0]

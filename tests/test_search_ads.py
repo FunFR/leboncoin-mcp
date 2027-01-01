@@ -1,6 +1,6 @@
 from lbc import AdType, Category, OwnerType, Sort
 
-from tests.conftest import Call, FakeLeboncoin, error_text
+from tests.conftest import Call, FakeLeboncoin, error_text, set_purchase
 
 
 async def test_search_returns_ad_summaries_and_total(call: Call) -> None:
@@ -20,6 +20,7 @@ async def test_search_returns_ad_summaries_and_total(call: Call) -> None:
         "published_at": "2026-10-19 13:28:10",
         "seller_type": "private",
         "shippable": True,
+        "purchase_status": "unknown",
         "url": "https://www.leboncoin.fr/ad/velos/3291258592",
     }
     assert content["ads"][1]["shippable"] is False
@@ -186,3 +187,47 @@ async def test_an_ad_priced_at_zero_keeps_its_price(
     summaries = result.structured_content["ads"]
     assert summaries[0]["price"] == 0.0
     assert summaries[1]["price"] is None
+
+
+async def test_search_tells_which_ads_are_being_bought(
+    call: Call, leboncoin: FakeLeboncoin
+) -> None:
+    ads = leboncoin.search_raw["ads"]
+    set_purchase(ads[0], "pending")
+    set_purchase(ads[1], "sold")
+
+    result = await call("search_ads", {})
+
+    assert [ad["purchase_status"] for ad in result.structured_content["ads"]] == [
+        "in_progress",
+        "sold",
+        "unknown",
+    ]
+
+
+async def test_search_can_leave_out_purchased_ads_without_another_request(
+    call: Call, leboncoin: FakeLeboncoin
+) -> None:
+    ads = leboncoin.search_raw["ads"]
+    set_purchase(ads[0], "pending")
+    set_purchase(ads[1], "sold")
+
+    result = await call("search_ads", {"exclude_purchased": True})
+
+    content = result.structured_content
+    assert [ad["id"] for ad in content["ads"]] == [ads[2]["list_id"]]
+    assert content["total"] == 239
+    assert content["has_next_page"] is True
+    assert [method for method, _ in leboncoin.calls] == ["search"]
+
+
+async def test_search_url_can_leave_out_purchased_ads(
+    call: Call, leboncoin: FakeLeboncoin
+) -> None:
+    set_purchase(leboncoin.search_raw["ads"][0], "pending")
+    url = "https://www.leboncoin.fr/recherche?text=cargo"
+
+    result = await call("search_ads", {"url": url, "exclude_purchased": True})
+
+    assert len(result.structured_content["ads"]) == 2
+    assert leboncoin.last_search == {"url": url, "limit": 35, "page": 1}
