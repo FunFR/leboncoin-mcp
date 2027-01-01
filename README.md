@@ -12,11 +12,13 @@ It builds on [`lbc`](https://github.com/etienne-hd/lbc), which speaks Leboncoin'
 
 | Tool | What it returns |
 |---|---|
-| `search_ads` | One page of ads matching text, category, cities with a radius, departments, regions, price range, seller type and shipping, or a search URL copied from Leboncoin. |
+| `search_ads` | One page of ads matching text, category, cities with a radius, departments, regions, price range, seller type and shipping, or a search URL copied from Leboncoin. Can leave out ads sold or already being bought. |
 | `get_ad` | An ad's full description, category facts, photos and seller, from its id or URL. |
 | `get_seller` | A seller's rating, responsiveness, seniority and activity. |
 
 Names are matched leniently (`velos`, `Vélos`, `Côtes-d'Armor`, `22`), and an unknown or ambiguous name answers with what it could mean. Cities are located through [geo.api.gouv.fr](https://geo.api.gouv.fr).
+
+Each ad carries a `purchase_status`: `in_progress` when someone is already buying it ("Achat en cours" on the site), `sold`, or `unknown` when Leboncoin's answer shows no purchase. `unknown` does not mean that the ad is still available.
 
 ## Run it
 

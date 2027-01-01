@@ -17,6 +17,7 @@ NO_PRICE_LIMIT = 1_000_000_000
 
 type SortName = Literal["relevance", "newest", "cheapest", "most_expensive"]
 type SellerTypeName = Literal["all", "private", "pro"]
+type PurchaseStatus = Literal["in_progress", "sold", "unknown"]
 
 SORTS: dict[SortName, Sort] = {
     "relevance": Sort.RELEVANCE,
@@ -28,6 +29,11 @@ SELLER_TYPES: dict[SellerTypeName, OwnerType] = {
     "all": OwnerType.ALL,
     "private": OwnerType.PRIVATE,
     "pro": OwnerType.PRO,
+}
+# Undocumented, known from other clients: anything else must read as unknown.
+PURCHASE_STATUSES: dict[str | None, PurchaseStatus] = {
+    "pending": "in_progress",
+    "sold": "sold",
 }
 
 
@@ -59,6 +65,11 @@ class AdSummary(BaseModel):
     published_at: str
     seller_type: str
     shippable: bool
+    purchase_status: PurchaseStatus = Field(
+        description="in_progress: someone is already buying it ('Achat en cours' on "
+        "the site). sold: already sold. unknown: no purchase was recognised in "
+        "Leboncoin's answer, which does not mean that the ad is still available."
+    )
     url: str
 
 
@@ -178,6 +189,10 @@ def _price(ad: Ad) -> float | None:
     return None if cents is None else cents / 100
 
 
+def _purchase_status(ad: Ad) -> PurchaseStatus:
+    return PURCHASE_STATUSES.get(_attribute(ad, "transaction_status"), "unknown")
+
+
 def _summary(ad: Ad) -> AdSummary:
     return AdSummary(
         id=ad.id,
@@ -189,6 +204,7 @@ def _summary(ad: Ad) -> AdSummary:
         published_at=ad.first_publication_date,
         seller_type=ad.raw.get("owner", {}).get("type"),
         shippable=_attribute(ad, "shippable") == "true",
+        purchase_status=_purchase_status(ad),
         url=ad.url,
     )
 
@@ -239,7 +255,14 @@ def build_server(leboncoin: Leboncoin, geocoder: Geocoder) -> MCPServer:
         url: str | None = Field(
             default=None,
             description="A search made on the Leboncoin site or app, with all its "
-            "filters. Replaces every other criterion; only limit and page apply.",
+            "filters. Replaces every other criterion; only exclude_purchased, limit "
+            "and page apply.",
+        ),
+        exclude_purchased: bool = Field(
+            default=False,
+            description="Leave out ads sold or already being bought. They are removed "
+            "from the page received, which may then hold fewer ads than limit; total "
+            "still counts them.",
         ),
         limit: int = Field(default=35, ge=1, le=100),
         page: int = Field(default=1, ge=1),
@@ -249,7 +272,8 @@ def build_server(leboncoin: Leboncoin, geocoder: Geocoder) -> MCPServer:
         Places combine: an ad matches if it lies in any of the cities,
         departments or regions given. Departments take a name or a number;
         regions are the current French regions. Use get_ad for an ad's full
-        description and get_seller for its seller.
+        description and get_seller for its seller. Check purchase_status before
+        recommending an ad: someone may already be buying it.
         """
         criteria: dict[str, Any] = {"limit": limit, "page": page}
         if url is not None:
@@ -284,18 +308,25 @@ def build_server(leboncoin: Leboncoin, geocoder: Geocoder) -> MCPServer:
         search = await _call_leboncoin(
             lambda: leboncoin.search(**criteria), "Leboncoin found no such search."
         )
+        ads = [_summary(ad) for ad in search.ads]
+        if exclude_purchased:
+            ads = [ad for ad in ads if ad.purchase_status == "unknown"]
         return SearchResult(
             total=search.total,
             page=page,
             has_next_page=_has_next_page(search, page, limit),
-            ads=[_summary(ad) for ad in search.ads],
+            ads=ads,
         )
 
     @mcp.tool()
     async def get_ad(
         ad: str = Field(description="An ad id, or its URL on the Leboncoin site."),
     ) -> FullAd:
-        """Get an ad's full description, category facts, photos and seller."""
+        """Get an ad's full description, category facts, photos and seller.
+
+        Check purchase_status before recommending the ad: someone may already be
+        buying it.
+        """
         ad_id = _ad_id(ad)
         found = await _call_leboncoin(
             lambda: leboncoin.get_ad(ad_id),

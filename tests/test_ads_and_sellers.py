@@ -1,7 +1,7 @@
 import pytest
 from lbc.exceptions import DatadomeError, NotFoundError, RequestTimeout
 
-from tests.conftest import Call, FakeLeboncoin, error_text, load
+from tests.conftest import Call, FakeLeboncoin, error_text, load, set_purchase
 
 
 async def test_get_ad_returns_the_full_ad(call: Call) -> None:
@@ -125,3 +125,25 @@ async def test_an_ad_missing_place_details_is_still_returned(
     result = await call("get_ad", {"ad": "1"})
 
     assert result.structured_content["department"] is None
+
+
+@pytest.mark.parametrize(
+    ("reported", "expected"),
+    [("pending", "in_progress"), ("sold", "sold"), ("something_new", "unknown")],
+)
+async def test_get_ad_tells_whether_the_ad_is_being_bought(
+    call: Call, leboncoin: FakeLeboncoin, reported: str, expected: str
+) -> None:
+    set_purchase(leboncoin.ad_raw, reported)
+
+    result = await call("get_ad", {"ad": "1"})
+
+    assert result.structured_content["purchase_status"] == expected
+
+
+async def test_an_ad_without_a_reported_purchase_is_not_called_available(
+    call: Call,
+) -> None:
+    result = await call("get_ad", {"ad": "1"})
+
+    assert result.structured_content["purchase_status"] == "unknown"

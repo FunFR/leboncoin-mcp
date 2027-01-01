@@ -32,6 +32,10 @@ _Avoid_: Deliverable, livraison
 An Ad buyers can no longer reach, whatever the reason.
 _Avoid_: Deleted ad, missing ad
 
+**Purchase status**:
+What Leboncoin reports of a purchase of an Ad buyers can still reach: in progress, sold, or unknown when it reports none. Unknown is never read as available.
+_Avoid_: Availability, reserved, transaction status
+
 ## Sellers
 
 **Seller**:
