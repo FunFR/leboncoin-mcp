@@ -12,6 +12,6 @@ services:
     security_opt: ["no-new-privileges:true"]
     restart: unless-stopped
     # The image searches Leboncoin to report its health. CI turns that off:
-    # Leboncoin blocks its runners, which would never become healthy.
+    # Leboncoin may block its runners, which would then never become healthy.
     healthcheck:
       disable: ${HEALTHCHECK_DISABLED:-false}

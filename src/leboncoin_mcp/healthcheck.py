@@ -36,7 +36,8 @@ def main() -> None:
     # Over stdio there is no server to ask: the client owns the only one.
     if settings.transport == "stdio":
         return
-    url = f"http://127.0.0.1:{settings.port}{settings.path}"
+    host = "127.0.0.1" if settings.host == "0.0.0.0" else settings.host
+    url = f"http://{host}:{settings.port}{settings.path}"
     if failure := anyio.run(find_failure, url):
         sys.exit(failure)
 
