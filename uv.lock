@@ -336,7 +336,7 @@ wheels = [
 
 [[package]]
 name = "commitizen"
-version = "4.21.2"
+version = "4.21.3"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "argcomplete" },
@@ -352,9 +352,9 @@ dependencies = [
     { name = "termcolor" },
     { name = "tomlkit" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/21/30/308539391f9abe82b527733b9cf7c1893d5e12d0b65f5183bdf6e80f9cfc/commitizen-4.21.2.tar.gz", hash = "sha256:40b84dd62b4bce79a067060f83c91fbe6934f698bc5214774e1faddf4ae6ad0e", size = 74657, upload-time = "2026-12-27T07:51:43.078Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e4/51/eeb50ee1ec5e6616aa1c08ab901b87609e92a3fa4f38476c22b51464b85f/commitizen-4.21.3.tar.gz", hash = "sha256:11cbbc084c8277bbfcf30b4b003b7aef45945949cecd8c539ce02dde34b10f14", size = 74642, upload-time = "2026-12-30T05:51:26.923Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/28/b0/3f256bf8dbc15165417539118887d09de945a013a952647578b6406d2bed/commitizen-4.21.2-py3-none-any.whl", hash = "sha256:7deeedde579ec9d8f665b906745cfd50f9818ddbbff2770445abf4cb8c03bcbe", size = 92722, upload-time = "2026-12-27T07:51:41.642Z" },
+    { url = "https://files.pythonhosted.org/packages/0a/1a/35ba3593d2b63c69111433b9b64f8b2497d2cec4d75382feba77e8f29d13/commitizen-4.21.3-py3-none-any.whl", hash = "sha256:b048d047ea57291aa3ff9f2346394b64843730d4e93a378135f3a76a0bf13b47", size = 92711, upload-time = "2026-12-30T05:51:25.196Z" },
 ]
 
 [[package]]
@@ -747,15 +747,15 @@ wheels = [
 
 [[package]]
 name = "lbc"
-version = "1.2.5"
+version = "1.2.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "curl-cffi" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/88/98/7d64731e9e1fc16ffe0654b2a3a3dca6ef84a1c69410d386ab7a3736d7da/lbc-1.2.5.tar.gz", hash = "sha256:ed9e52d3da6b5aa55cae3bc4846aa9557a4f52d5a7746aefae8a79802b7f19ec", size = 16786, upload-time = "2026-12-30T22:53:36.766Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/b3/c1/ae22928f0c33b5687ea84c3cd9096312931b429a99c69dc2902ae22e3453/lbc-1.2.4.tar.gz", hash = "sha256:1b9f8ed02ed598d9992edac81b15588c9e46e7ada7e529c01fab534f4cc2c0aa", size = 16787, upload-time = "2026-12-27T15:14:18.139Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e7/3d/0db1acd972f6a00051b656f2cefe8b8f2596db97e90d01bb248623e7572e/lbc-1.2.5-py3-none-any.whl", hash = "sha256:2db5c03e213dee28474999fb33d34fb20969eb1f411480a4cb7cf0ddec50982c", size = 21415, upload-time = "2026-12-30T22:53:35.771Z" },
+    { url = "https://files.pythonhosted.org/packages/b9/09/79ab5bcef4bcab65ce12b5f888728c43ac93e37cad844f84c11e633bfed3/lbc-1.2.4-py3-none-any.whl", hash = "sha256:741373c2d02ed94187488ccac83202ec3f9c64af4013564a4e30a1bae43fa045", size = 21419, upload-time = "2026-12-27T15:14:17.23Z" },
 ]
 
 [[package]]
