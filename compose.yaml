@@ -11,3 +11,7 @@ services:
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
     restart: unless-stopped
+    # The image searches Leboncoin to report its health. CI turns that off:
+    # Leboncoin may block its runners, which would then never become healthy.
+    healthcheck:
+      disable: ${HEALTHCHECK_DISABLED:-false}
