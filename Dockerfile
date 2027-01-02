@@ -21,4 +21,8 @@ ENV PATH=/app/.venv/bin:$PATH \
     MCP_PORT=8000
 USER mcp
 EXPOSE 8000
+# One real search every six hours: a block or a broken lbc shows as "unhealthy"
+# before anyone needs the server, at almost no cost in traffic to Leboncoin.
+HEALTHCHECK --interval=6h --timeout=60s --retries=2 --start-period=2m --start-interval=1m \
+    CMD ["python", "-m", "leboncoin_mcp.healthcheck"]
 ENTRYPOINT ["leboncoin-mcp"]

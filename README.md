@@ -40,6 +40,10 @@ Or let the client start it over stdio, without Docker:
 claude mcp add leboncoin -- uvx --from git+https://github.com/FunFR/leboncoin-mcp leboncoin-mcp
 ```
 
+### Health
+
+Over HTTP, the image's health check runs one search every six hours, and the container turns `unhealthy` after two failures in a row: Leboncoin blocks the server, or `lbc` no longer gets ads. Docker does not act on that by itself: have your monitoring watch the status, and read the reason with `docker inspect --format '{{json .State.Health}}' <container>`. Set `HEALTHCHECK_DISABLED=true` to turn it off with Compose.
+
 ### Configuration
 
 | Variable | Default | Meaning |
